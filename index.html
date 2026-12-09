@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estúdio Instagram IA (Gemini)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Estúdio Instagram IA</h1>
+      <p class="subtitle">Motor de conteúdo e layout com padrão visual (Gemini API)</p>
+    </div>
+    <div class="api-box">
+      <input type="password" id="geminiApiKey" placeholder="Cole sua Gemini API Key (AIza...)" />
+      <button id="saveKeyBtn" type="button">Salvar Chave</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Coluna Esquerda: Identidade da Marca + Criação -->
+    <section class="controls">
+      <div class="card">
+        <h2>1. Padrão da Marca (Salvo no Navegador)</h2>
+        <div class="grid-2">
+          <label>
+            Nome / Marca
+            <input type="text" id="brandName" placeholder="Ex.: Minha Marca" />
+          </label>
+          <label>
+            Arroba (@)
+            <input type="text" id="brandHandle" placeholder="Ex.: @minhamarca" />
+          </label>
+        </div>
+
+        <label>
+          Nicho, Público e Regras de Tom de Voz
+          <textarea id="brandRules" rows="3" placeholder="Ex.: Conteúdo informativo e profissional, tom claro e ético, sem promessas ou chamadas comerciais agressivas..."></textarea>
+        </label>
+
+        <div class="grid-3">
+          <label>
+            Cor de Fundo
+            <input type="color" id="colorBg" value="#141416" />
+          </label>
+          <label>
+            Cor Principal
+            <input type="color" id="colorPrimary" value="#F5F2EB" />
+          </label>
+          <label>
+            Cor Destaque
+            <input type="color" id="colorAccent" value="#C8A96E" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            Logo (PNG / SVG)
+            <input type="file" id="logoInput" accept="image/*" />
+          </label>
+          <label>
+            Formato do Post
+            <select id="postFormat">
+              <option value="4:5">Feed (4:5 - 1080x1350)</option>
+              <option value="9:16">Reels / Stories (9:16 - 1080x1920)</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="saveBrandBtn" type="button" class="btn-secondary">Salvar Padrão da Marca</button>
+      </div>
+
+      <div class="card">
+        <h2>2. Criar Conteúdo com Gemini</h2>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-mode="topic">A partir de Assunto</button>
+          <button type="button" class="tab-btn" data-mode="photo">A partir de Imagem</button>
+        </div>
+
+        <div id="modeTopicBox">
+          <label>
+            Assunto / Tema do Post
+            <input type="text" id="topicInput" placeholder="Ex.: 3 pontos de atenção antes de pedir revisão de benefício" />
+          </label>
+        </div>
+
+        <div id="modePhotoBox" class="hidden">
+          <label>
+            Enviar Imagem Base
+            <input type="file" id="photoInput" accept="image/*" />
+          </label>
+          <label>
+            Direcionamento opcional para a foto
+            <input type="text" id="photoContext" placeholder="Ex.: Destacar orientação prática e manter fundo limpo" />
+          </label>
+        </div>
+
+        <button id="generateBtn" type="button" class="btn-primary">Gerar Post com Gemini</button>
+        <p id="statusText" class="status"></p>
+      </div>
+
+      <div class="card">
+        <h2>3. Ajustes Rápidos no Texto da Arte</h2>
+        <label>
+          Título na Imagem
+          <input type="text" id="artTitle" placeholder="Título principal do post" />
+        </label>
+        <label>
+          Texto de Apoio na Imagem
+          <textarea id="artSubtitle" rows="2" placeholder="Resumo curto para o card"></textarea>
+        </label>
+        <button id="rerenderBtn" type="button" class="btn-secondary">Atualizar Arte na Tela</button>
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Prévia Visual + Legenda -->
+    <section class="preview-col">
+      <div class="card preview-card">
+        <div class="preview-header">
+          <h2>Prévia da Arte</h2>
+          <button id="downloadBtn" type="button" class="btn-primary">Baixar PNG</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="postCanvas" width="1080" height="1350"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-header">
+          <h2>Legenda para Instagram</h2>
+          <button id="copyCaptionBtn" type="button" class="btn-secondary">Copiar Legenda</button>
+        </div>
+        <textarea id="captionOutput" rows="8" placeholder="A legenda gerada pelo Gemini aparecerá aqui..."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
